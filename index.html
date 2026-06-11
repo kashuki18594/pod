@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite + React</title>
+  <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    /*
+     * Subscribe to the EmbeddedApp onPageLoad event before initializing
+     */
+
+    ZOHO.embeddedApp.on("PageLoad", function (BOMData) {
+      console.log("BOM Data:", BOMData);
+
+      window.BOMID = BOMData?.EntityId?.[0];
+      ZOHO.CRM.UI.Resize({
+        height: "80%",
+        width: "80%"
+      }).then(function (response) {
+        console.log(response);
+      });
+      
+    });
+
+    /*
+     * initializing the widget.
+     */
+    ZOHO.embeddedApp.init();
+  </script>
+</body>
+
+</html>
